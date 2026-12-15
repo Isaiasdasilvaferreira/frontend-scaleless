@@ -1,0 +1,23 @@
+
+.robot { overflow: visible; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.r-float, .r-shadow, .r-look, .r-eyes, .r-pulse, .r-antenna, .r-ear, .r-arm { transform-box: fill-box; animation-delay: var(--d); animation-iteration-count: infinite; }
+.r-float { transform-box: view-box; transform-origin: 50% 90%; animation: bob 3.2s cubic-bezier(.45, 0, .55, 1) infinite; }
+.r-shadow { transform-origin: center; animation: shade 3.2s cubic-bezier(.45, 0, .55, 1) infinite; }
+.r-antenna { transform-origin: 50% 100%; animation: wiggle 2.6s ease-in-out infinite; }
+.r-look { animation: look 6s ease-in-out infinite; }
+.r-eyes { transform-origin: center; animation: blink 4.2s infinite; }
+.r-pulse { transform-origin: center; animation: pulse 1.8s ease-in-out infinite; }
+.r-ear { animation: ear 2.4s ease-in-out infinite; }
+.r-ear-b { animation-delay: calc(var(--d) - 1.2s); }
+.r-arm { transform-origin: 50% 0; animation: sway 3.2s cubic-bezier(.45, 0, .55, 1) infinite; }
+.r-arm-b { animation-name: sway-b; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-8px) rotate(1.2deg); } }
+@keyframes shade { 0%, 100% { transform: scaleX(1); opacity: .18; } 50% { transform: scaleX(.72); opacity: .08; } }
+@keyframes wiggle { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes look { 0%, 20%, 100% { transform: translateX(0); } 35%, 50% { transform: translateX(-3px); } 65%, 80% { transform: translateX(3px); } }
+@keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 93% { transform: scaleY(.08); } 96% { transform: scaleY(1); } 97.5% { transform: scaleY(.08); } }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.88); } }
+@keyframes ear { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes sway { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
+@keyframes sway-b { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@media (prefers-reduced-motion: reduce) { .r-float, .r-shadow, .r-look, .r-eyes, .r-pulse, .r-antenna, .r-ear, .r-arm { animation: none; } }
